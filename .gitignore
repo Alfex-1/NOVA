@@ -6,6 +6,7 @@ build/
 dist/
 .pytest_cache/
 .ruff_cache/
+.mypy_cache/
 .coverage
 htmlcov/
 
@@ -14,18 +15,15 @@ venv/
 .venv/
 env/
 
+# Streamlit
+.streamlit/secrets.toml
+
 # IDE / OS
 .vscode/
 .idea/
 .DS_Store
-Thumbs.db
 
-# Streamlit
-.streamlit/secrets.toml
-
-# LaTeX (sources compilées de docs/)
-docs/*.aux
-docs/*.log
-docs/*.out
-docs/*.toc
-docs/*.synctex.gz
+# Sorties d'analyses et données personnelles
+resultats/
+*.joblib
+/data/

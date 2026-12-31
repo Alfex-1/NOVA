@@ -1,0 +1,14 @@
+[theme]
+base = "light"
+primaryColor = "#062d57"
+textColor = "#191919"
+secondaryBackgroundColor = "#f4f6f9"
+borderColor = "#dfe3e8"
+showWidgetBorder = true
+
+[server]
+# Taille maximale d'un fichier téléversé, en Mo. Au-delà, utilisez la commande `nova`.
+maxUploadSize = 500
+
+[browser]
+gatherUsageStats = false

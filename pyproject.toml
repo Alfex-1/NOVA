@@ -1,0 +1,71 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nova-ds"
+dynamic = ["version"]
+description = "NOVA : Numerical Optimization & Validation Assistant"
+readme = "README.md"
+requires-python = "==3.14.10"
+dependencies = [
+    "jinja2==3.1",
+    "joblib==1.4",
+    "lightgbm==4.6",
+    "numpy==2.2",
+    "openpyxl==3.1",
+    "optuna==5.0",
+    "pandas==3.0",
+    "plotly==6.5",
+    "pyarrow==20",
+    "pydantic==2.10",
+    "scikit-learn==1.10",
+    "scipy==1.15",
+    "shap==0.51",
+    "xgboost==3.1",
+]
+
+[project.optional-dependencies]
+app = ["streamlit==1.55"]
+
+[dependency-groups]
+dev = ["mypy==2.0", "pre-commit", "pytest==9.0", "pytest-cov", "pytest-xdist", "ruff==0.15"]
+
+[project.scripts]
+nova = "nova.cli:main"
+
+[tool.hatch.version]
+path = "src/nova/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/nova"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+
+[tool.coverage.run]
+source = ["nova"]
+branch = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "PT", "RUF", "NPY", "PD"]
+ignore = [
+    "RUF001", "RUF002", "RUF003", # guillemets, apostrophes et signes français
+
+    "PD011",  # faux positifs sur les attributs `values`
+    "E501",   # la longueur est gérée par le formateur
+]
+
+[tool.mypy]
+packages = ["nova"]
+mypy_path = "src"
+check_untyped_defs = true
+disallow_untyped_defs = true
+warn_unused_ignores = true
+ignore_missing_imports = true
+plugins = ["pydantic.mypy"]
